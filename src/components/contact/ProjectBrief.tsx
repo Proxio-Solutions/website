@@ -20,6 +20,7 @@ import {
   DEADLINE_MAX_YEARS,
   deadlineBounds,
   estimate,
+  FEATURE_GROUPS,
   FEATURES,
   formatBudget,
   parseBudget,
@@ -842,7 +843,10 @@ export default function ProjectBrief({ aside }: { aside?: ReactNode }) {
               >
                 {t(`${headingKey}.title`)}
               </h2>
-              <p className="text-proxio-text-muted mt-1 text-sm">{t(`${headingKey}.subtitle`)}</p>
+              {/* Only some steps have a line under the title */}
+              {i18n.exists(`${headingKey}.subtitle`) && (
+                <p className="text-proxio-text-muted mt-1 text-sm">{t(`${headingKey}.subtitle`)}</p>
+              )}
 
               {isProject && step === 'type' && (
                 <>
@@ -921,31 +925,52 @@ export default function ProjectBrief({ aside }: { aside?: ReactNode }) {
                           {t(`${b}.contact.optional`)}
                         </span>
                       </legend>
-                      <div className="flex flex-wrap gap-2">
-                        {FEATURES.map(({ id, icon: Icon }) => {
-                          const selected = brief.features.includes(id);
-                          return (
-                            <Choice
-                              key={id}
-                              multi
-                              selected={selected}
-                              describedBy={`brief-feature-${id}`}
-                              onHint={() => setFeatureHint(id)}
-                              onSelect={() => {
-                                toggleFeature(id);
-                                setFeatureHint(id);
-                              }}
-                              className="text-proxio-text-main flex items-center gap-2 px-3.5 py-2 text-sm font-medium"
+                      <div className="space-y-4">
+                        {FEATURE_GROUPS.map((group) => (
+                          <div
+                            key={group}
+                            role="group"
+                            aria-labelledby={`brief-feature-group-${group}`}
+                          >
+                            <p
+                              id={`brief-feature-group-${group}`}
+                              className="text-proxio-text-muted mb-2 text-xs font-semibold"
                             >
-                              {selected ? (
-                                <Check className="text-proxio-accent h-4 w-4" strokeWidth={3} />
-                              ) : (
-                                <Icon className="text-proxio-text-muted h-4 w-4" />
+                              {t(`${b}.features.groups.${group}`)}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {FEATURES.filter((f) => f.group === group).map(
+                                ({ id, icon: Icon }) => {
+                                  const selected = brief.features.includes(id);
+                                  return (
+                                    <Choice
+                                      key={id}
+                                      multi
+                                      selected={selected}
+                                      describedBy={`brief-feature-${id}`}
+                                      onHint={() => setFeatureHint(id)}
+                                      onSelect={() => {
+                                        toggleFeature(id);
+                                        setFeatureHint(id);
+                                      }}
+                                      className="text-proxio-text-main flex items-center gap-2 px-3.5 py-2 text-sm font-medium"
+                                    >
+                                      {selected ? (
+                                        <Check
+                                          className="text-proxio-accent h-4 w-4"
+                                          strokeWidth={3}
+                                        />
+                                      ) : (
+                                        <Icon className="text-proxio-text-muted h-4 w-4" />
+                                      )}
+                                      {t(`${b}.features.options.${id}.title`)}
+                                    </Choice>
+                                  );
+                                },
                               )}
-                              {t(`${b}.features.options.${id}.title`)}
-                            </Choice>
-                          );
-                        })}
+                            </div>
+                          </div>
+                        ))}
                       </div>
                       {/* What the pointed-at feature means; the line keeps its height */}
                       <p className="text-proxio-text-muted mt-3 min-h-5 text-sm" aria-hidden="true">

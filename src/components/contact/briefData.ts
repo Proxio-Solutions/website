@@ -1,9 +1,12 @@
 import {
+  Accessibility,
   BarChart3,
   Bell,
   Bot,
   CalendarClock,
+  ClipboardList,
   CreditCard,
+  DatabaseBackup,
   FileText,
   FolderUp,
   Globe,
@@ -15,9 +18,13 @@ import {
   Palette,
   PanelsTopLeft,
   Plug,
+  Search,
   ShoppingBag,
   Smartphone,
+  TrendingUp,
   UserRound,
+  WifiOff,
+  Workflow,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -31,23 +38,46 @@ export const PROJECT_TYPES = [
   { id: 'consulting', icon: Lightbulb, weeks: [1, 3] },
 ] as const satisfies readonly { id: string; icon: LucideIcon; weeks: Weeks }[];
 
+/** The brief shows the features in these groups, in this order. */
+export const FEATURE_GROUPS = [
+  'people',
+  'sales',
+  'management',
+  'integrations',
+  'experience',
+] as const;
+export type FeatureGroup = (typeof FEATURE_GROUPS)[number];
+
+/** `weeks` for the last seven (forms … accessibility) are first guesses, like the rest. */
 export const FEATURES = [
-  { id: 'accounts', icon: UserRound, weeks: [1, 1] },
-  { id: 'payments', icon: CreditCard, weeks: [1, 2] },
-  { id: 'shop', icon: ShoppingBag, weeks: [2, 3] },
-  { id: 'backoffice', icon: PanelsTopLeft, weeks: [2, 3] },
-  { id: 'cms', icon: FileText, weeks: [1, 1] },
-  { id: 'booking', icon: CalendarClock, weeks: [1, 2] },
-  { id: 'notifications', icon: Bell, weeks: [0, 1] },
-  { id: 'messaging', icon: MessagesSquare, weeks: [1, 2] },
-  { id: 'maps', icon: MapPin, weeks: [1, 2] },
-  { id: 'files', icon: FolderUp, weeks: [0, 1] },
-  { id: 'reports', icon: BarChart3, weeks: [1, 2] },
-  { id: 'ai', icon: Bot, weeks: [1, 3] },
-  { id: 'integrations', icon: Plug, weeks: [1, 3] },
-  { id: 'multilang', icon: Languages, weeks: [0, 1] },
-  { id: 'design', icon: Palette, weeks: [1, 2] },
-] as const satisfies readonly { id: string; icon: LucideIcon; weeks: Weeks }[];
+  { id: 'accounts', group: 'people', icon: UserRound, weeks: [1, 1] },
+  { id: 'messaging', group: 'people', icon: MessagesSquare, weeks: [1, 2] },
+  { id: 'notifications', group: 'people', icon: Bell, weeks: [0, 1] },
+  { id: 'forms', group: 'people', icon: ClipboardList, weeks: [0, 1] },
+  { id: 'payments', group: 'sales', icon: CreditCard, weeks: [1, 2] },
+  { id: 'shop', group: 'sales', icon: ShoppingBag, weeks: [2, 3] },
+  { id: 'booking', group: 'sales', icon: CalendarClock, weeks: [1, 2] },
+  { id: 'backoffice', group: 'management', icon: PanelsTopLeft, weeks: [2, 3] },
+  { id: 'cms', group: 'management', icon: FileText, weeks: [1, 1] },
+  { id: 'files', group: 'management', icon: FolderUp, weeks: [0, 1] },
+  { id: 'reports', group: 'management', icon: BarChart3, weeks: [1, 2] },
+  { id: 'search', group: 'management', icon: Search, weeks: [0, 1] },
+  { id: 'migration', group: 'management', icon: DatabaseBackup, weeks: [1, 2] },
+  { id: 'integrations', group: 'integrations', icon: Plug, weeks: [1, 3] },
+  { id: 'automation', group: 'integrations', icon: Workflow, weeks: [1, 2] },
+  { id: 'ai', group: 'integrations', icon: Bot, weeks: [1, 3] },
+  { id: 'maps', group: 'integrations', icon: MapPin, weeks: [1, 2] },
+  { id: 'offline', group: 'integrations', icon: WifiOff, weeks: [1, 2] },
+  { id: 'design', group: 'experience', icon: Palette, weeks: [1, 2] },
+  { id: 'multilang', group: 'experience', icon: Languages, weeks: [0, 1] },
+  { id: 'seo', group: 'experience', icon: TrendingUp, weeks: [0, 1] },
+  { id: 'accessibility', group: 'experience', icon: Accessibility, weeks: [1, 1] },
+] as const satisfies readonly {
+  id: string;
+  group: FeatureGroup;
+  icon: LucideIcon;
+  weeks: Weeks;
+}[];
 
 /** The `custom` timeline opens a date field; the `custom` budget opens a free amount field. */
 export const TIMELINES = ['urgent', 'short', 'medium', 'flexible', 'custom'] as const;

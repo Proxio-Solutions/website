@@ -21,14 +21,14 @@
       "badge": "Olá, somos a Proxio 👋",
       "title": "Criamos Soluções Digitais que Fazem a Diferença",
       "highlights": ["Soluções Digitais", "Diferença"],
-      "subtitle": "Da ideia à entrega, desenhamos e desenvolvemos software moderno que resolve problemas reais e satisfaz os utilizadores.",
+      "subtitle": "Transformamos ideias em software que funciona e que dá gosto usar. Trabalhamos contigo de perto, como se o produto também fosse nosso.",
       "cta": "Iniciar um Projeto",
       "learnMore": "Ver o Nosso Trabalho"
     },
     "services": {
       "label": "O Que Fazemos",
-      "title": "Desenvolvimento de Produto Digital de Ponta a Ponta",
-      "subtitle": "Cobrimos todas as fases da criação de produto, desde a estratégia e design até à engenharia e lançamento.",
+      "title": "Do Primeiro Esboço ao Produto Publicado",
+      "subtitle": "Tratamos do produto inteiro: perceber o problema, desenhar a solução, construí-la e lançá-la. Não precisas de juntar várias equipas.",
       "web": {
         "title": "Desenvolvimento Web",
         "desc": "Aplicações web performativas e escaláveis construídas com tecnologias modernas como React e .NET."
@@ -277,8 +277,8 @@
     "story": {
       "label": "A Nossa História",
       "title": "De Colegas a Fundadores",
-      "p1": "A Proxio nasceu da amizade entre dois colegas do curso de Engenharia Informática. O que começou como parceria académica em trabalhos, projetos e muitas horas de código, foi crescendo à medida que percebemos que partilhávamos as mesmas visões sobre tecnologia, produto e o que significa fazer as coisas bem feitas.",
-      "p2": "Ambos queríamos mudar a forma como as relações entre empresas e clientes funcionam na área de software. Foi com essa convicção, e através do Urbi, um projeto em que acreditamos plenamente, que demos o primeiro passo e entrámos no mercado.",
+      "p1": "A Proxio começou no curso de Engenharia Informática, entre dois colegas que faziam juntos os trabalhos e os projetos das cadeiras. De projeto em projeto, percebemos que víamos a tecnologia e o produto da mesma maneira, e que tínhamos a mesma ideia do que é fazer as coisas bem feitas.",
+      "p2": "Também queríamos mudar uma coisa: a distância entre quem encomenda software e quem o faz. Quisemos trabalhar de outra maneira, mais perto de quem nos procura. O Urbi, um projeto em que acreditamos muito, foi o nosso primeiro passo.",
       "linksLabel": "Continua a explorar"
     },
     "values": {
@@ -286,7 +286,7 @@
       "title": "O Que Nos Move",
       "craft": {
         "title": "Engenharia Digital",
-        "desc": "Preocupamo-nos profundamente com a qualidade do nosso trabalho, desde as decisões de arquitetura aos mais pequenos detalhes de UI."
+        "desc": "Damos a mesma atenção a uma decisão de arquitetura e ao espaçamento de um botão. É nos pormenores que se nota se um produto foi feito com cuidado, por isso só entregamos o que nós próprios gostaríamos de usar."
       },
       "partnership": {
         "title": "Parceria Verdadeira",
@@ -298,13 +298,12 @@
       },
       "transparency": {
         "title": "Transparência Total",
-        "desc": "Comunicação clara, prazos honestos e sem surpresas. Acreditamos que a confiança se constrói com consistência."
+        "desc": "Comunicação clara e prazos realistas. Dizemos-te o que está feito e o que falta, mesmo quando não é o que querias ouvir. A confiança constrói-se com consistência e transparência."
       }
     },
     "team": {
       "label": "A Equipa",
       "title": "As Pessoas Por Detrás do Trabalho",
-      "desc": "Uma equipa dedicada de engenheiros apaixonados por construir produtos que importam.",
       "member1": {
         "name": "Filipe Passarinho",
         "role": "Co-Fundador & Engenheiro de Software",
@@ -355,7 +354,7 @@
       "title": "Como Trabalhamos",
       "discover": {
         "title": "Descoberta",
-        "desc": "Começamos por compreender profundamente as tuas necessidades, utilizadores e objetivos."
+        "desc": "Começamos por compreender as tuas necessidades, utilizadores e objetivos."
       },
       "design": {
         "title": "Design",
@@ -366,7 +365,7 @@
         "desc": "Desenvolvimento iterativo com check-ins regulares para que estejas sempre a par do progresso."
       },
       "launch": {
-        "title": "Lançamento e Escala",
+        "title": "Lançamento e Acompanhamento",
         "desc": "Publicamos, monitorizamos e damos suporte ao teu produto à medida que cresce."
       }
     },
@@ -387,7 +386,7 @@
       "label": "Contacta-nos",
       "title": "Vamos Falar",
       "highlights": ["Vamos Falar"],
-      "subtitle": "Seja qual for o motivo, estamos disponíveis. Entra em contacto e começamos uma conversa."
+      "subtitle": "Tens um projeto, uma dúvida ou só queres trocar ideias? Escreve-nos e respondemos-te o mais breve possível."
     },
     "form": {
       "name": "Nome",
@@ -429,11 +428,10 @@
       },
       "type": {
         "title": "O que queres construir?",
-        "subtitle": "Escolhe o que está mais perto. Afinamos o resto na conversa.",
         "options": {
           "website": {
             "title": "Website ou landing page",
-            "desc": "Presença institucional, campanha ou montra de produto."
+            "desc": "Um site para apresentares a tua empresa ou mostrares um produto, pensado para carregar depressa e ser fácil de encontrar."
           },
           "webapp": {
             "title": "Aplicação web ou plataforma",
@@ -451,12 +449,18 @@
       },
       "details": {
         "title": "Fala-nos do projeto",
-        "subtitle": "Umas linhas chegam. Afinamos o resto na conversa.",
         "descriptionLabel": "A ideia, em poucas palavras",
         "descriptionPlaceholder": "Ex.: uma plataforma onde os nossos clientes acompanham os pedidos que nos fazem.",
         "featuresLabel": "O que precisa de ter?"
       },
       "features": {
+        "groups": {
+          "people": "Pessoas e comunicação",
+          "sales": "Vendas e marcações",
+          "management": "Gestão e dados",
+          "integrations": "Integrações e automação",
+          "experience": "Presença e experiência"
+        },
         "options": {
           "accounts": {
             "title": "Contas e autenticação",
@@ -504,7 +508,7 @@
           },
           "ai": {
             "title": "Inteligência artificial",
-            "desc": "Assistentes, pesquisa inteligente ou automação."
+            "desc": "Assistentes, pesquisa inteligente ou classificação automática."
           },
           "integrations": {
             "title": "Integrações",
@@ -517,6 +521,34 @@
           "design": {
             "title": "Design de raiz",
             "desc": "Identidade e interface desenhadas do zero."
+          },
+          "forms": {
+            "title": "Formulários e pedidos",
+            "desc": "Pedidos, candidaturas ou inquéritos que chegam organizados."
+          },
+          "search": {
+            "title": "Pesquisa e filtros",
+            "desc": "Encontrar depressa produtos, conteúdos ou registos."
+          },
+          "migration": {
+            "title": "Migração de dados",
+            "desc": "Trazer dados de folhas de cálculo ou de um sistema antigo."
+          },
+          "automation": {
+            "title": "Automatizações",
+            "desc": "Tarefas que correm sozinhas: lembretes, aprovações ou emails agendados."
+          },
+          "offline": {
+            "title": "Funcionamento offline",
+            "desc": "A app continua a funcionar sem rede e sincroniza depois."
+          },
+          "seo": {
+            "title": "SEO e desempenho",
+            "desc": "Páginas rápidas e preparadas para aparecer nas pesquisas."
+          },
+          "accessibility": {
+            "title": "Acessibilidade",
+            "desc": "Utilizável por todas as pessoas, também com leitores de ecrã."
           }
         }
       },
@@ -633,14 +665,14 @@
     },
     "title": "Projetos",
     "headline": "Da Ideia ao Produto",
-    "description": "Não construímos software por construir, resolvemos problemas reais. Conhece o que estamos a criar e o que está a tomar forma.",
+    "description": "Cada projeto nosso começa num problema concreto. Aqui ficas a conhecer o que já estamos a construir e o que vem a seguir.",
     "featured": "Em Destaque",
     "status": {
       "development": "Em Desenvolvimento"
     },
     "urbi": {
       "description": "Já reportaste um problema na tua cidade e sentiste que estavas a falar para o vazio? O Urbi nasceu exatamente dessa sensação, a de não ser ouvido. Do outro lado, os municípios enfrentam diariamente o caos de gerir centenas de ocorrências sem ferramentas adequadas. O Urbi resolve os dois lados: simples para quem reporta, poderosa para quem gere.",
-      "teaser": "Uma plataforma que liga quem vive num sítio a quem cuida dele: reportas um problema na rua e acompanhas até estar resolvido. Ainda está em desenvolvimento; em breve contamos mais."
+      "teaser": "O Urbi aproxima as juntas de freguesia de quem lá vive. Os residentes reportam problemas, acompanham a resposta, recebem as notícias da freguesia e dão a sua opinião; a junta gere o trabalho, as equipas e os recursos num só sítio. Ainda está em desenvolvimento; em breve contamos mais."
     },
     "next": {
       "label": "Em Incubação",
