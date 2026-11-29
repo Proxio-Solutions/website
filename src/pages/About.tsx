@@ -124,7 +124,6 @@ export default function About() {
               index="03"
               label={t('about.team.label')}
               title={t('about.team.title')}
-              subtitle={t('about.team.desc')}
               align="center"
             />
 

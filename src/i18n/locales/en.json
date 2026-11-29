@@ -21,14 +21,14 @@
       "badge": "Hi, we're Proxio 👋",
       "title": "We Create Digital Solutions That Make a Difference",
       "highlights": ["Digital Solutions", "Difference"],
-      "subtitle": "From idea to deployment, we design and develop modern software that solves real problems and delights users.",
+      "subtitle": "We turn ideas into software that works and that people enjoy using. We work closely with you, as if the product were ours too.",
       "cta": "Start a Project",
       "learnMore": "See Our Work"
     },
     "services": {
       "label": "What We Do",
-      "title": "Full-Cycle Digital Product Development",
-      "subtitle": "We cover every stage of product creation, from strategy and design to engineering and launch.",
+      "title": "From First Sketch to Shipped Product",
+      "subtitle": "We handle the whole product: understanding the problem, designing the answer, building it and launching it. No need to juggle several teams.",
       "web": {
         "title": "Web Development",
         "desc": "Performant, scalable web applications built with modern technologies like React and .NET."
@@ -273,8 +273,8 @@
     "story": {
       "label": "Our Story",
       "title": "From Classmates to Founders",
-      "p1": "Proxio was born out of a friendship between two computer engineering classmates. What started as an academic partnership of shared assignments, late-night projects and a lot of code grew as we realised we held the same views on technology, product, and what it means to do things properly.",
-      "p2": "We both wanted to change the way relationships between companies and clients work in software. It was with that conviction, and through Urbi, a project we deeply believe in, that we took our first step into the market.",
+      "p1": "Proxio started in a computer engineering degree, with two classmates who did their coursework and projects together. Project after project, we realised we saw technology and product the same way, and had the same idea of what doing things properly means.",
+      "p2": "We also wanted to change something: the distance between the people who commission software and the people who build it. We wanted to work differently, closer to the people who come to us. Urbi, a project we believe in deeply, was our first step.",
       "linksLabel": "Keep exploring"
     },
     "values": {
@@ -282,7 +282,7 @@
       "title": "What Drives Us",
       "craft": {
         "title": "Digital Engineering",
-        "desc": "We care deeply about the quality of our work, from architecture decisions to the finest UI details."
+        "desc": "We give an architecture decision and the spacing of a button the same attention. The details are where you can tell a product was made with care, so we only hand over what we would be happy to use ourselves."
       },
       "partnership": {
         "title": "True Partnership",
@@ -294,13 +294,12 @@
       },
       "transparency": {
         "title": "Full Transparency",
-        "desc": "Clear communication, honest timelines, and no surprises. We believe trust is built through consistency."
+        "desc": "Clear communication and realistic timelines. We tell you what is done and what is left, even when it is not what you wanted to hear. Trust is built through consistency and transparency."
       }
     },
     "team": {
       "label": "The Team",
       "title": "The People Behind the Work",
-      "desc": "A dedicated team of engineers passionate about building products that matter.",
       "member1": {
         "name": "Filipe Passarinho",
         "role": "Co-Founder & Software Engineer",
@@ -351,7 +350,7 @@
       "title": "How We Work",
       "discover": {
         "title": "Discover",
-        "desc": "We start by deeply understanding your needs, users, and goals."
+        "desc": "We start by understanding your needs, users, and goals."
       },
       "design": {
         "title": "Design",
@@ -362,7 +361,7 @@
         "desc": "Iterative development with regular check-ins so you're always in the loop."
       },
       "launch": {
-        "title": "Launch & Scale",
+        "title": "Launch & Support",
         "desc": "We deploy, monitor, and support your product as it grows."
       }
     },
@@ -383,7 +382,7 @@
       "label": "Get in Touch",
       "title": "Let's Talk",
       "highlights": ["Let's Talk"],
-      "subtitle": "Whatever brings you here, we're available. Reach out and let's start a conversation."
+      "subtitle": "Got a project, a question, or just want to bounce an idea around? Write to us and we'll get back to you as soon as we can."
     },
     "form": {
       "name": "Name",
@@ -425,11 +424,10 @@
       },
       "type": {
         "title": "What do you want to build?",
-        "subtitle": "Pick the closest match. We'll fine-tune the rest when we talk.",
         "options": {
           "website": {
             "title": "Website or landing page",
-            "desc": "Company presence, a campaign or a product showcase."
+            "desc": "A site to present your company or showcase a product, built to load fast and be easy to find."
           },
           "webapp": {
             "title": "Web app or platform",
@@ -447,12 +445,18 @@
       },
       "details": {
         "title": "Tell us about the project",
-        "subtitle": "A few lines are enough. We'll fill in the rest when we talk.",
         "descriptionLabel": "The idea, in a few words",
         "descriptionPlaceholder": "E.g. a platform where our customers can follow the requests they send us.",
         "featuresLabel": "What does it need?"
       },
       "features": {
+        "groups": {
+          "people": "People and communication",
+          "sales": "Sales and bookings",
+          "management": "Management and data",
+          "integrations": "Integrations and automation",
+          "experience": "Reach and experience"
+        },
         "options": {
           "accounts": {
             "title": "Accounts and sign-in",
@@ -500,7 +504,7 @@
           },
           "ai": {
             "title": "AI features",
-            "desc": "Assistants, smart search or automation."
+            "desc": "Assistants, smart search or automatic sorting."
           },
           "integrations": {
             "title": "Integrations",
@@ -513,6 +517,34 @@
           "design": {
             "title": "Design from scratch",
             "desc": "Identity and interface designed from the ground up."
+          },
+          "forms": {
+            "title": "Forms and requests",
+            "desc": "Requests, applications or surveys that arrive organised."
+          },
+          "search": {
+            "title": "Search and filters",
+            "desc": "Find products, content or records quickly."
+          },
+          "migration": {
+            "title": "Data migration",
+            "desc": "Bring data over from spreadsheets or an old system."
+          },
+          "automation": {
+            "title": "Automations",
+            "desc": "Tasks that run on their own: reminders, approvals or scheduled emails."
+          },
+          "offline": {
+            "title": "Offline mode",
+            "desc": "The app keeps working without a connection and syncs later."
+          },
+          "seo": {
+            "title": "SEO and performance",
+            "desc": "Fast pages, ready to show up in search results."
+          },
+          "accessibility": {
+            "title": "Accessibility",
+            "desc": "Usable by everyone, screen readers included."
           }
         }
       },
@@ -629,14 +661,14 @@
     },
     "title": "Projects",
     "headline": "From Idea to Product",
-    "description": "We don't build software for the sake of it, we solve real problems. Discover what we're creating and what's taking shape.",
+    "description": "Every project of ours starts with a concrete problem. Here is what we are already building and what comes next.",
     "featured": "Featured",
     "status": {
       "development": "In Development"
     },
     "urbi": {
       "description": "Have you ever reported a problem in your city and felt like you were talking to a wall? Urbi was born from exactly that feeling, of not being heard. On the other side, municipalities face the daily chaos of managing hundreds of reports with no proper tools. Urbi solves both ends: simple for those who report, powerful for those who manage.",
-      "teaser": "A platform that connects the people who live in a place with the people who look after it: report a problem on your street and follow it until it is fixed. It is still in development; more soon."
+      "teaser": "Urbi brings parish councils closer to the people who live there. Residents report problems, follow the response, get local news and have their say; the council runs its work, teams and resources in one place. Still in development; more soon."
     },
     "next": {
       "label": "In Incubation",
