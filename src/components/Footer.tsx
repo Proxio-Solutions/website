@@ -36,6 +36,9 @@ export default function Footer() {
               <img
                 src={bannerIllustration}
                 alt="Proxio Solutions"
+                // The SVG's own size: reserves the logo's space before it loads
+                width={1456}
+                height={412}
                 className="h-8 w-auto opacity-90"
               />
             </Link>

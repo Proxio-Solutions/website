@@ -12,7 +12,7 @@
  *
  * The client (src/main.tsx) hydrates this HTML when it matches the URL and language.
  */
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -54,6 +54,19 @@ function pagePreloads(source) {
   ];
 }
 
+/**
+ * The Latin web fonts every page sets its text in. Fetched with the HTML rather than found in
+ * the stylesheet later, they arrive before the first paint, so the text does not reflow (and
+ * push the page down) when they swap in.
+ */
+const FONT_FILE =
+  /^(plus-jakarta-sans-latin-wght-normal|jetbrains-mono-latin-(400|500)-normal)-.+\.woff2$/;
+const fontPreloads = (await readdir(path.join(dist, 'assets')))
+  .filter((file) => FONT_FILE.test(file))
+  .map(
+    (file) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}">`,
+  );
+
 const HEAD_TAG = /<title>[\s\S]*?<\/title>|<(?:meta|link)\b[^>]*>/g;
 
 /** Key a head tag by what it describes, so the page's tag replaces the template's default. */
@@ -83,7 +96,7 @@ function buildPage({ path: routePath, lang, source }, appHtml) {
     const key = headKey(tag.replace(/\s+/g, ' '));
     return key && pageTags.has(key) ? '' : tag;
   });
-  const head = [...pageTags.values(), ...pagePreloads(source)];
+  const head = [...pageTags.values(), ...fontPreloads, ...pagePreloads(source)];
   html = html.replace('</head>', `  ${head.join('\n    ')}\n  </head>`);
   html = html.replace(
     '<div id="root"></div>',
