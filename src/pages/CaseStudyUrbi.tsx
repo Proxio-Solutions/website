@@ -105,7 +105,7 @@ export default function CaseStudyUrbi() {
           before={
             <Link
               viewTransition
-              to="/projects"
+              to="/#projects"
               className="text-proxio-text-muted hover:text-proxio-accent group mb-10 inline-flex w-max items-center gap-2 text-sm font-medium transition-colors"
             >
               <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -379,7 +379,7 @@ export default function CaseStudyUrbi() {
         <CtaSection
           title={t(`${u}.cta.title`)}
           subtitle={t(`${u}.cta.body`)}
-          primary={{ to: '/contact', label: t(`${u}.cta.button`) }}
+          primary={{ to: '/#contact', label: t(`${u}.cta.button`) }}
           secondary={{ href: URBI_WEBSITE_URL, label: t(`${u}.cta.secondary`) }}
         />
       </main>

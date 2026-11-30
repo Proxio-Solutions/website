@@ -2,6 +2,7 @@ import { ARTICLES } from '@/content/insights';
 import i18n from '@/i18n';
 import { LANGUAGES, languageFromPath, localizePath, type Language } from '@/i18n/paths';
 import { caseStudyUrbiEnabled } from '@/config/features';
+import { MERGED_PAGES } from '@/config/navigation';
 import { routes } from '@/routes';
 import ErrorBoundary from '@components/ErrorBoundary';
 import { StrictMode } from 'react';
@@ -15,11 +16,8 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'r
  * client bundle.
  */
 const pages: { path: string; source?: string; lastmod?: string }[] = [
+  // Home holds services, projects, about and contact; their old paths get redirect pages
   { path: '/' },
-  { path: '/about', source: 'src/pages/About.tsx' },
-  { path: '/projects', source: 'src/pages/Projects.tsx' },
-  { path: '/services', source: 'src/pages/Services.tsx' },
-  { path: '/contact', source: 'src/pages/Contact.tsx' },
   // Only once there is an article (the same rule hides the menu link and the route)
   ...(ARTICLES.length > 0
     ? [
@@ -63,6 +61,19 @@ export const prerenderPages: {
     lang,
     alternates: { pt: localizePath(page.path, 'pt'), en: localizePath(page.path, 'en') },
   })),
+);
+
+/**
+ * Old page URLs, in both languages, and where each now lives: `/en/about` -> `/en#about`.
+ * The build writes a small redirect page at each one; none of them is in the sitemap.
+ */
+export const redirectPages: { path: string; lang: Language; to: string }[] = LANGUAGES.flatMap(
+  (lang) =>
+    Object.entries(MERGED_PAGES).map(([path, section]) => ({
+      path: localizePath(path, lang),
+      lang,
+      to: `${localizePath('/', lang)}#${section}`,
+    })),
 );
 
 /** Renders one route to HTML at build time, in the language of its path. */

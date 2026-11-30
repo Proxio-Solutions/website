@@ -10,7 +10,8 @@
     "closeMenu": "Fechar menu",
     "openMenu": "Abrir menu",
     "switchLanguage": "EN, ver em inglês",
-    "skipToContent": "Saltar para o conteúdo"
+    "skipToContent": "Saltar para o conteúdo",
+    "backToTop": "Voltar ao topo"
   },
   "home": {
     "seo": {
@@ -28,20 +29,7 @@
     "services": {
       "label": "O Que Fazemos",
       "title": "Do Primeiro Esboço ao Produto Publicado",
-      "subtitle": "Tratamos do produto inteiro: perceber o problema, desenhar a solução, construí-la e lançá-la. Não precisas de juntar várias equipas.",
-      "web": {
-        "title": "Desenvolvimento Web",
-        "desc": "Aplicações web performativas e escaláveis construídas com tecnologias modernas como React e .NET."
-      },
-      "mobile": {
-        "title": "Aplicações Móveis",
-        "desc": "Experiências mobile multiplataforma com React Native, desenhadas para iOS e Android."
-      },
-      "consulting": {
-        "title": "Consultoria Tecnológica",
-        "desc": "Orientação estratégica em tecnologia para ajudar o teu negócio a tomar as decisões certas e avançar mais rápido."
-      },
-      "cta": "Saber mais"
+      "subtitle": "Tratamos do produto inteiro: perceber o problema, desenhar a solução, construí-la e lançá-la. Não precisas de juntar várias equipas."
     },
     "featured": {
       "label": "Projeto em Destaque"
@@ -254,32 +242,21 @@
           }
         ]
       }
-    },
-    "cta": {
-      "title": "Tens um Projeto em Mente?",
-      "subtitle": "Vamos conversar sobre o que podemos construir juntos.",
-      "button": "Fala Connosco"
     }
   },
   "about": {
-    "seo": {
-      "title": "Sobre nós: estúdio de software",
-      "description": "Somos um estúdio de software. Criamos produtos digitais apelativos, intuitivos e sustentáveis, que fazem uma diferença real na vida das pessoas."
-    },
     "title": "Sobre Nós",
     "description": "Somos uma equipa apaixonada por transformar ideias complexas em soluções digitais de excelência, impulsionando o futuro do teu negócio.",
     "mission": {
       "label": "A Nossa Missão",
       "title": "Tecnologia que Conecta e Inspira",
-      "highlights": ["Tecnologia", "Conecta", "Inspira"],
       "desc": "Acreditamos que a tecnologia deve ser apelativa, intuitiva e sustentável. A nossa missão é transformar ideias complexas em produtos digitais que fazem uma diferença real na vida das pessoas."
     },
     "story": {
       "label": "A Nossa História",
       "title": "De Colegas a Fundadores",
       "p1": "A Proxio começou no curso de Engenharia Informática, entre dois colegas que faziam juntos os trabalhos e os projetos das cadeiras. De projeto em projeto, percebemos que víamos a tecnologia e o produto da mesma maneira, e que tínhamos a mesma ideia do que é fazer as coisas bem feitas.",
-      "p2": "Também queríamos mudar uma coisa: a distância entre quem encomenda software e quem o faz. Quisemos trabalhar de outra maneira, mais perto de quem nos procura. O Urbi, um projeto em que acreditamos muito, foi o nosso primeiro passo.",
-      "linksLabel": "Continua a explorar"
+      "p2": "Também queríamos mudar uma coisa: a distância entre quem encomenda software e quem o faz. Quisemos trabalhar de outra maneira, mais perto de quem nos procura. O Urbi, um projeto em que acreditamos muito, foi o nosso primeiro passo."
     },
     "values": {
       "label": "Os Nossos Valores",
@@ -314,23 +291,9 @@
         "role": "Co-Fundador & Engenheiro de Software",
         "bio": "Apaixonado pela experiência do utilizador e pela entrega de interfaces modernas e apelativas."
       }
-    },
-    "cta": {
-      "title": "Vamos Construir Algo Juntos",
-      "button": "Iniciar uma Conversa"
     }
   },
   "services": {
-    "seo": {
-      "title": "Desenvolvimento web, mobile e software à medida",
-      "description": "Desenhamos, desenvolvemos e fazemos evoluir aplicações web e móveis e software à medida, a pensar em quem os vai usar."
-    },
-    "hero": {
-      "label": "Os Nossos Serviços",
-      "title": "Transformamos Ideias em Software",
-      "highlights": ["Ideias", "Software"],
-      "subtitle": "Trabalhamos com clientes ambiciosos na conceção, desenvolvimento e evolução de produtos digitais, combinando excelência em engenharia com foco na experiência do utilizador."
-    },
     "items": {
       "web": {
         "title": "Desenvolvimento de Aplicações Web",
@@ -368,24 +331,14 @@
         "title": "Lançamento e Acompanhamento",
         "desc": "Publicamos, monitorizamos e damos suporte ao teu produto à medida que cresce."
       }
-    },
-    "cta": {
-      "title": "Pronto para Começar?",
-      "subtitle": "Fala-nos do teu projeto e vamos explorar como podemos ajudar.",
-      "button": "Contacta-nos"
     }
   },
   "contact": {
-    "seo": {
-      "title": "Contacto: pede um orçamento ou faz uma pergunta",
-      "description": "Conta-nos o teu projeto e recebe uma proposta, ou faz-nos só uma pergunta. Respondemos em 24 horas."
-    },
     "title": "Fala Connosco",
     "description": "Tens uma questão, um projeto ou simplesmente queres saber mais sobre o nosso trabalho? Estamos disponíveis e adorávamos ouvir-te.",
     "hero": {
       "label": "Contacta-nos",
       "title": "Vamos Falar",
-      "highlights": ["Vamos Falar"],
       "subtitle": "Tens um projeto, uma dúvida ou só queres trocar ideias? Escreve-nos e respondemos-te o mais breve possível."
     },
     "form": {
@@ -660,9 +613,6 @@
     }
   },
   "projects": {
-    "seo": {
-      "title": "Projetos: o que estamos a construir"
-    },
     "title": "Projetos",
     "headline": "Da Ideia ao Produto",
     "description": "Cada projeto nosso começa num problema concreto. Aqui ficas a conhecer o que já estamos a construir e o que vem a seguir.",

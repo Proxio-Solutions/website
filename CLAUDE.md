@@ -87,14 +87,20 @@ When a change alters this structure, the commands or the stack, update this file
 
 ## Conventions
 
-- **Routing:** add a page in `src/pages/`, its route in `pages()` in `src/routes.tsx` (before the
-  `*` route) and its path in `pages` in `src/entry-server.tsx`, so it is rendered to static HTML
-  and listed in the sitemap, which the build generates from that list. Add it to
-  `src/config/navigation.ts` too if it belongs in the menu and footer.
-- **Languages in the URL:** Portuguese at `/about`, English at `/en/about` (`src/i18n/paths.ts`).
-  Every route exists in both languages and is pre-rendered in both. Import `Link`/`NavLink` from
-  `@components/LocalizedLink` and write the plain path (`/contact`); it adds `/en` on English
-  pages.
+- **One-page home:** services, projects, process, about and contact are sections of the home
+  page (`src/components/home/`), each with an English `id`; the menu and footer link to them as
+  anchors (`/#services`) and the menu highlights the section on screen. Their old URLs
+  (`/about`, `/services`, `/projects`, `/contact`) are listed in `MERGED_PAGES`
+  (`src/config/navigation.ts`) and keep working: the build writes a redirect page at each.
+- **Routing:** a page that does not fit the home page (an article, a case study, legal) goes in
+  `src/pages/`, its route in `pages()` in `src/routes.tsx` (before the `*` route) and its path in
+  `pages` in `src/entry-server.tsx`, so it is rendered to static HTML and listed in the sitemap,
+  which the build generates from that list. Add it to `src/config/navigation.ts` too if it
+  belongs in the menu and footer.
+- **Languages in the URL:** Portuguese at `/privacy-policy`, English at `/en/privacy-policy`
+  (`src/i18n/paths.ts`). Every route exists in both languages and is pre-rendered in both. Import
+  `Link`/`NavLink` from `@components/LocalizedLink` and write the plain path (`/#contact`); it
+  adds `/en` on English pages.
 - **SEO:** every page renders `<SEO title description />` from `src/components/SEO.tsx`.
 - **Copy:** never hard-code user-facing text; see `.claude/rules/content.md`.
 - **Environment:** only `VITE_`-prefixed variables reach the client; never put secrets in them.

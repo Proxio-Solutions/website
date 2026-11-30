@@ -1,3 +1,4 @@
+import { MERGED_PAGES } from '@/config/navigation';
 import i18n from '@/i18n';
 import { isLanguage, languageFromPath, localizePath, stripLanguage } from '@/i18n/paths';
 import '@/index.css';
@@ -55,8 +56,24 @@ function redirectLegacyLanguageQuery() {
   );
 }
 
+/**
+ * About, Services, Projects and Contact became sections of the home page. Their old URLs land
+ * on the matching section (`/en/about` -> `/en#about`), keeping any query (the brief's `?type=`)
+ * and any anchor they already had (`/services#service-web`). The build writes a redirect page
+ * at each of them (scripts/prerender.mjs); this covers the dev server and anything that serves
+ * the app shell instead.
+ */
+function redirectMergedPages() {
+  const { pathname, search, hash } = window.location;
+  const section = MERGED_PAGES[stripLanguage(normalize(pathname))];
+  if (!section) return;
+  const home = localizePath('/', languageFromPath(pathname));
+  window.history.replaceState(window.history.state, '', `${home}${search}${hash || `#${section}`}`);
+}
+
 async function start(root: HTMLElement) {
   redirectLegacyLanguageQuery();
+  redirectMergedPages();
   await i18n.changeLanguage(languageFromPath(window.location.pathname));
 
   // The build pre-renders every page in both languages, and the language is part of the path.

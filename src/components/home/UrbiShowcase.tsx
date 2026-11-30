@@ -101,9 +101,7 @@ export default function UrbiShowcase() {
 
   const intro = (
     <>
-      <SectionLabel index="02" className="!text-blue-400">
-        {t('home.featured.label')}
-      </SectionLabel>
+      <SectionLabel className="!text-blue-400">{t('home.featured.label')}</SectionLabel>
       <div className="mt-4 flex items-center gap-4">
         <h2 className="text-6xl font-black tracking-tight sm:text-7xl">Urbi</h2>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/80">
@@ -256,16 +254,19 @@ export default function UrbiShowcase() {
           })}
         </dl>
 
-        <div className="mt-10 flex justify-center">
-          <Link
-            viewTransition
-            to={caseStudyUrbiEnabled ? '/case-studies/urbi' : '/projects'}
-            className="group inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-slate-900 transition-colors hover:bg-blue-50"
-          >
-            {caseStudyUrbiEnabled ? t('projects.viewCaseStudy') : t('home.hero.learnMore')}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
+        {/* It sits inside the projects section: the only place left to go is the case study */}
+        {caseStudyUrbiEnabled && (
+          <div className="mt-10 flex justify-center">
+            <Link
+              viewTransition
+              to="/case-studies/urbi"
+              className="group inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-slate-900 transition-colors hover:bg-blue-50"
+            >
+              {t('projects.viewCaseStudy')}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

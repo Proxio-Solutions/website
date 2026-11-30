@@ -3,13 +3,16 @@ import WordmarkDots from '@components/motion/WordmarkDots';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from '@components/LocalizedLink';
 import { CONTACT_EMAIL } from '../config/links';
-import { NAV_LINKS } from '../config/navigation';
+import { CONTACT_HREF, NAV_LINKS } from '../config/navigation';
 
 const serviceLinks = [
-  { key: 'web', href: '/services#service-web' },
-  { key: 'mobile', href: '/services#service-mobile' },
-  { key: 'consulting', href: '/services#service-consulting' },
+  { key: 'web', href: '/#service-web' },
+  { key: 'mobile', href: '/#service-mobile' },
+  { key: 'consulting', href: '/#service-consulting' },
 ] as const;
+
+/** The menu's sections, then contact (a button in the menu, a plain link here). */
+const companyLinks = [...NAV_LINKS, { translationKey: 'nav.contact', href: CONTACT_HREF }];
 
 /**
  * Page links show where the visitor is; NavLink also sets aria-current="page". The vertical
@@ -47,11 +50,18 @@ export default function Footer() {
               {t('footer.company')}
             </h2>
             <ul className="-my-2 space-y-1">
-              {NAV_LINKS.map((link) => (
+              {companyLinks.map((link) => (
                 <li key={link.translationKey}>
-                  <NavLink viewTransition to={link.href} end className={footerLinkClass}>
-                    {t(link.translationKey)}
-                  </NavLink>
+                  {/* Section anchors are never "the current page": a plain link, no active state */}
+                  {link.href.startsWith('/#') ? (
+                    <Link to={link.href} className={footerLinkClass({ isActive: false })}>
+                      {t(link.translationKey)}
+                    </Link>
+                  ) : (
+                    <NavLink viewTransition to={link.href} end className={footerLinkClass}>
+                      {t(link.translationKey)}
+                    </NavLink>
+                  )}
                 </li>
               ))}
             </ul>
@@ -66,7 +76,6 @@ export default function Footer() {
               {serviceLinks.map(({ key, href }) => (
                 <li key={key}>
                   <Link
-                    viewTransition
                     to={href}
                     className="text-proxio-text-muted hover:text-proxio-accent inline-block py-2 text-sm transition-colors"
                   >

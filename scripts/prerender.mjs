@@ -4,7 +4,8 @@
  *
  *   vite build                       -> dist/ (client, with .vite/manifest.json)
  *   vite build --ssr ... dist-ssr/   -> dist-ssr/entry-server.js
- *   node scripts/prerender.mjs       -> dist/<route>.html, dist/<route>/index.html, dist/404.html
+ *   node scripts/prerender.mjs       -> dist/<route>.html, dist/<route>/index.html, dist/404.html,
+ *                                       and redirect pages at the old URLs of merged pages
  *
  * Each page is rendered twice: in Portuguese at its path and in English under /en. The same
  * list produces dist/sitemap.xml.
@@ -21,7 +22,7 @@ const ssrDir = path.join(root, 'dist-ssr');
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 const manifest = JSON.parse(await readFile(path.join(dist, '.vite', 'manifest.json'), 'utf8'));
-const { render, prerenderPages } = await import(
+const { render, prerenderPages, redirectPages } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
@@ -133,6 +134,38 @@ for (const page of prerenderPages) {
 // The sitemap lists exactly the pages built above (new articles and feature flags included),
 // each with its other-language twin as an hreflang alternate
 const SITE = 'https://proxiosolutions.com';
+
+// About, Services, Projects and Contact became sections of the home page. Their old URLs stay
+// live: GitHub Pages has no server redirects, so each gets a page that sends the visitor on at
+// once. The script keeps the query (the brief's ?type=) and an anchor the link already had
+// (/services#service-web); the meta refresh covers clients without JS and tells search engines
+// the page has moved. The canonical points at the home page that now holds the content.
+const redirectPage = ({ lang, to }) => {
+  const [home, section] = to.split('#');
+  return `<!doctype html>
+<html lang="${lang}">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Proxio Solutions</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="${SITE}${home}" />
+    <meta http-equiv="refresh" content="0; url=${to}" />
+    <script>
+      location.replace('${home}' + location.search + (location.hash || '#${section}'));
+    </script>
+  </head>
+  <body>
+    <a href="${to}">Proxio Solutions</a>
+  </body>
+</html>
+`;
+};
+for (const page of redirectPages) {
+  const html = redirectPage(page);
+  await write(path.join(dist, `${page.path.slice(1)}.html`), html);
+  await write(path.join(dist, page.path.slice(1), 'index.html'), html);
+  console.log(`redirect ${page.path} -> ${page.to}`);
+}
 const sitemapEntry = ({ path: routePath, alternates, lastmod }) =>
   [
     '  <url>',

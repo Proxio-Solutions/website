@@ -202,7 +202,7 @@ export default function PrivacyPolicy() {
               </p>
               <Link
                 viewTransition
-                to="/contact"
+                to="/#contact"
                 className="bg-proxio-accent hover:bg-proxio-accent-hover inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg px-6 py-3 text-base font-bold whitespace-nowrap text-white transition-colors sm:w-auto"
               >
                 {t('privacyPolicy.closing.cta')}
