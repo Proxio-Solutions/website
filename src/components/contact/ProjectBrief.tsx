@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 import {
   BUDGET_MIN,
   BUDGETS,
@@ -258,10 +259,30 @@ export default function ProjectBrief({ aside }: { aside?: ReactNode }) {
       setMode('project');
       setBrief((prev) => ({ ...prev, type: known.id }));
       setStepIndex((prev) => Math.max(prev, 1));
-    } else if (draft?.brief.type) syncTypeParam(draft.brief.type);
+    }
+    // A restored draft leaves the address alone: the brief is one section of the home page,
+    // and every link to it would otherwise carry the draft's `?type=`
     setRestored(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
+
+  // The brief sits on the home page, already mounted when a service card links to it with a
+  // type (`/?type=mobile#contact`): apply that type too, not only the one found on load
+  const { search } = useLocation();
+  const lastSearch = useRef(search);
+  useEffect(() => {
+    if (search === lastSearch.current) return;
+    lastSearch.current = search;
+    const known = PROJECT_TYPES.find(
+      (option) => option.id === new URLSearchParams(search).get('type'),
+    );
+    if (!known) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- follows a navigation, not a render */
+    setMode('project');
+    setBrief((prev) => ({ ...prev, type: known.id }));
+    setStepIndex((prev) => Math.max(prev, 1));
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [search]);
 
   // Remember the unsent brief for the rest of the visit; forget it once it is sent
   useEffect(() => {

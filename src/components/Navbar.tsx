@@ -4,16 +4,29 @@ import { holdPageForLanguageSwitch, setScrollLocked } from '@/lib/smoothScroll';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink } from '@components/LocalizedLink';
+import { Link } from '@components/LocalizedLink';
 import { languageFromPath, localizePath, stripLanguage } from '@/i18n/paths';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
-import { NAV_LINKS } from '../config/navigation';
+import { CONTACT_HREF, NAV_LINKS } from '../config/navigation';
 
 const HIDE_AFTER = 160;
 
+/** Home sections the menu follows while scrolling. Process has no link: it clears the others. */
+const SPY_SECTIONS = ['services', 'projects', 'process', 'about', 'contact'];
+
+/** The section whose top has passed 40% of the viewport, or null while the hero is in view. */
+function currentSection() {
+  let current: string | null = null;
+  for (const id of SPY_SECTIONS) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
+  }
+  return current;
+}
+
 /**
- * The contact button, filled everywhere except on the contact page itself, where it would only
- * point at the page you are on: there it turns into an outline and is marked as the current page.
+ * The contact button, filled everywhere except while the contact section is on screen, where it
+ * would only point at what you are reading: there it turns into an outline.
  */
 const ctaTone = (isActive: boolean) =>
   isActive
@@ -25,6 +38,7 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const menuRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
@@ -80,6 +94,7 @@ export default function Navbar() {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setScrolled(y > 8);
+      setActiveSection(currentSection());
       if (Math.abs(y - lastY) > 4) setHidden(y > lastY && y > HIDE_AFTER);
       lastY = y;
       if (progressRef.current) {
@@ -99,6 +114,10 @@ export default function Navbar() {
   }, [location.pathname]);
 
   const isHidden = hidden && !isMenuOpen;
+  // Section links light up with the scroll; a page link (Insights) while you are on that page
+  const isActive = (link: (typeof NAV_LINKS)[number]) =>
+    link.section ? activeSection === link.section : pathname.startsWith(link.href);
+  const contactActive = activeSection === 'contact';
 
   return (
     <nav
@@ -112,10 +131,14 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link viewTransition to="/" className="flex shrink-0 items-center">
+          {/* Home link and, on the home page, the way back to the top */}
+          <Link viewTransition={pathname !== '/'} to="/" className="flex shrink-0 items-center">
             <img
               src={bannerIllustration}
               alt="Proxio Solutions"
+              // The SVG's own size: reserves the logo's space before it loads
+              width={1456}
+              height={412}
               className="h-10 w-auto opacity-90"
             />
           </Link>
@@ -123,36 +146,30 @@ export default function Navbar() {
           {/* Desktop nav links */}
           <div className="hidden space-x-6 md:flex">
             {NAV_LINKS.map((link) => (
-              <NavLink
-                viewTransition
+              <Link
                 key={link.translationKey}
                 to={link.href}
-                end={link.href === '/'}
-                className={({ isActive }) =>
-                  `nav-link relative px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'text-proxio-accent is-active'
-                      : 'text-proxio-text-main hover:text-proxio-accent'
-                  }`
-                }
+                aria-current={isActive(link) ? (link.section ? 'location' : 'page') : undefined}
+                className={`nav-link relative px-3 py-2 text-sm font-medium transition-colors ${
+                  isActive(link)
+                    ? 'text-proxio-accent is-active'
+                    : 'text-proxio-text-main hover:text-proxio-accent'
+                }`}
               >
                 {t(link.translationKey)}
-              </NavLink>
+              </Link>
             ))}
           </div>
 
           {/* Desktop CTA + language toggle */}
           <div className="hidden items-center space-x-4 md:flex">
             <Magnetic strength={0.25}>
-              <NavLink
-                viewTransition
-                to="/contact"
-                className={({ isActive }) =>
-                  `${ctaTone(isActive)} block rounded-md border px-5 py-2 text-sm font-bold transition-colors`
-                }
+              <Link
+                to={CONTACT_HREF}
+                className={`${ctaTone(contactActive)} block rounded-md border px-5 py-2 text-sm font-bold transition-colors`}
               >
                 {t('nav.cta')}
-              </NavLink>
+              </Link>
             </Magnetic>
 
             <RouterLink
@@ -191,35 +208,29 @@ export default function Navbar() {
       >
         <div className="mx-auto max-w-7xl space-y-1 px-4 pt-3 pb-6 sm:px-6">
           {NAV_LINKS.map((link, i) => (
-            <NavLink
-              viewTransition
+            <Link
               key={link.translationKey}
               to={link.href}
-              end={link.href === '/'}
               onClick={() => setIsMenuOpen(false)}
+              aria-current={isActive(link) ? (link.section ? 'location' : 'page') : undefined}
               style={{ transitionDelay: isMenuOpen ? `${i * 40}ms` : '0ms' }}
-              className={({ isActive }) =>
-                `hover:bg-proxio-dark-border flex items-center gap-3 rounded-md px-4 py-3 text-base font-medium transition-[color,background-color,opacity,translate] duration-300 ${
-                  isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
-                } ${isActive ? 'text-proxio-accent' : 'text-proxio-text-main hover:text-proxio-accent'}`
-              }
+              className={`hover:bg-proxio-dark-border flex items-center gap-3 rounded-md px-4 py-3 text-base font-medium transition-[color,background-color,opacity,translate] duration-300 ${
+                isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
+              } ${isActive(link) ? 'text-proxio-accent' : 'text-proxio-text-main hover:text-proxio-accent'}`}
             >
               <span className="text-proxio-text-muted font-mono text-xs">0{i + 1}</span>
               {t(link.translationKey)}
-            </NavLink>
+            </Link>
           ))}
 
           <div className="border-proxio-dark-border mt-4 flex items-center justify-between gap-4 border-t pt-4">
-            <NavLink
-              viewTransition
-              to="/contact"
+            <Link
+              to={CONTACT_HREF}
               onClick={() => setIsMenuOpen(false)}
-              className={({ isActive }) =>
-                `${ctaTone(isActive)} flex-1 rounded-md border px-5 py-3 text-center text-sm font-bold transition-colors`
-              }
+              className={`${ctaTone(contactActive)} flex-1 rounded-md border px-5 py-3 text-center text-sm font-bold transition-colors`}
             >
               {t('nav.cta')}
-            </NavLink>
+            </Link>
 
             <RouterLink
               {...languageLinkProps}

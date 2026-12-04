@@ -17,11 +17,8 @@ const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({
  * other page is split out.
  */
 const pages = (): RouteObject[] => [
+  // Services, projects, about and contact are sections of Home (src/config/navigation.ts)
   { index: true, element: <Home /> },
-  { path: 'about', lazy: page(() => import('@pages/About.tsx')) },
-  { path: 'projects', lazy: page(() => import('@pages/Projects.tsx')) },
-  { path: 'services', lazy: page(() => import('@pages/Services.tsx')) },
-  { path: 'contact', lazy: page(() => import('@pages/Contact.tsx')) },
   ...(insightsEnabled
     ? [
         { path: 'insights', lazy: page(() => import('@pages/Insights.tsx')) },

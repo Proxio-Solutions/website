@@ -1,3 +1,4 @@
+import BackToTop from '@components/BackToTop';
 import Footer from '@components/Footer';
 import PageTransition from '@components/motion/PageTransition';
 import Navbar from '@components/Navbar';
@@ -39,6 +40,7 @@ export default function App() {
       </div>
 
       <Footer />
+      <BackToTop />
     </div>
   );
 }

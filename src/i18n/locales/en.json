@@ -10,7 +10,8 @@
     "closeMenu": "Close menu",
     "openMenu": "Open menu",
     "switchLanguage": "PT, ver em português",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "backToTop": "Back to top"
   },
   "home": {
     "seo": {
@@ -28,20 +29,7 @@
     "services": {
       "label": "What We Do",
       "title": "From First Sketch to Shipped Product",
-      "subtitle": "We handle the whole product: understanding the problem, designing the answer, building it and launching it. No need to juggle several teams.",
-      "web": {
-        "title": "Web Development",
-        "desc": "Performant, scalable web applications built with modern technologies like React and .NET."
-      },
-      "mobile": {
-        "title": "Mobile Apps",
-        "desc": "Cross-platform mobile experiences using React Native, crafted for both iOS and Android."
-      },
-      "consulting": {
-        "title": "Tech Consulting",
-        "desc": "Strategic technology guidance to help your business make the right decisions and move faster."
-      },
-      "cta": "Learn more"
+      "subtitle": "We handle the whole product: understanding the problem, designing the answer, building it and launching it. No need to juggle several teams."
     },
     "featured": {
       "label": "Featured Project"
@@ -250,32 +238,21 @@
           }
         ]
       }
-    },
-    "cta": {
-      "title": "Have a Project in Mind?",
-      "subtitle": "Let's talk about what we can build together.",
-      "button": "Get in Touch"
     }
   },
   "about": {
-    "seo": {
-      "title": "About us: a software studio",
-      "description": "We're a software studio. We build digital products that are appealing, intuitive and sustainable, and make a real difference in people's lives."
-    },
     "title": "About Us",
     "description": "We are a passionate team dedicated to transforming complex ideas into digital excellence, driving the future of your business.",
     "mission": {
       "label": "Our Mission",
       "title": "Technology That Connects and Inspires",
-      "highlights": ["Technology", "Connects", "Inspires"],
       "desc": "We believe technology should be appealing, intuitive, and sustainable. Our mission is to turn complex ideas into digital products that make a real difference in people's lives."
     },
     "story": {
       "label": "Our Story",
       "title": "From Classmates to Founders",
       "p1": "Proxio started in a computer engineering degree, with two classmates who did their coursework and projects together. Project after project, we realised we saw technology and product the same way, and had the same idea of what doing things properly means.",
-      "p2": "We also wanted to change something: the distance between the people who commission software and the people who build it. We wanted to work differently, closer to the people who come to us. Urbi, a project we believe in deeply, was our first step.",
-      "linksLabel": "Keep exploring"
+      "p2": "We also wanted to change something: the distance between the people who commission software and the people who build it. We wanted to work differently, closer to the people who come to us. Urbi, a project we believe in deeply, was our first step."
     },
     "values": {
       "label": "Our Values",
@@ -310,23 +287,9 @@
         "role": "Co-Founder & Software Engineer",
         "bio": "Passionate about user experience and delivering modern, appealing interfaces."
       }
-    },
-    "cta": {
-      "title": "Let's Build Something Together",
-      "button": "Start a Conversation"
     }
   },
   "services": {
-    "seo": {
-      "title": "Web, mobile and custom software development",
-      "description": "We design, build and evolve web and mobile apps and custom software, with the people who will use them in mind."
-    },
-    "hero": {
-      "label": "Our Services",
-      "title": "Turning Ideas into Software",
-      "highlights": ["Ideas", "Software"],
-      "subtitle": "We work with ambitious clients on the design, development, and evolution of digital products, combining engineering excellence with a strong focus on user experience."
-    },
     "items": {
       "web": {
         "title": "Web Application Development",
@@ -364,24 +327,14 @@
         "title": "Launch & Support",
         "desc": "We deploy, monitor, and support your product as it grows."
       }
-    },
-    "cta": {
-      "title": "Ready to Start?",
-      "subtitle": "Tell us about your project and let's explore how we can help.",
-      "button": "Contact Us"
     }
   },
   "contact": {
-    "seo": {
-      "title": "Contact: request a quote or ask a question",
-      "description": "Tell us about your project and get a proposal, or just ask us a question. We reply within 24 hours."
-    },
     "title": "Contact Us",
     "description": "Have a question, a project, or just want to learn more about what we do? We're here and we'd love to hear from you.",
     "hero": {
       "label": "Get in Touch",
       "title": "Let's Talk",
-      "highlights": ["Let's Talk"],
       "subtitle": "Got a project, a question, or just want to bounce an idea around? Write to us and we'll get back to you as soon as we can."
     },
     "form": {
@@ -656,9 +609,6 @@
     }
   },
   "projects": {
-    "seo": {
-      "title": "Projects: what we're building"
-    },
     "title": "Projects",
     "headline": "From Idea to Product",
     "description": "Every project of ours starts with a concrete problem. Here is what we are already building and what comes next.",

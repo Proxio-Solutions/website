@@ -153,7 +153,7 @@ The generated files are placed in the `dist/` folder and served as a static site
 
 ### Pre-rendering
 
-`npm run build` also renders every route to static HTML, in Portuguese (`/about`) and in English (`/en/about`), so the first paint does not wait for the JavaScript bundle:
+`npm run build` also renders every route to static HTML, in Portuguese (`/privacy-policy`) and in English (`/en/privacy-policy`), so the first paint does not wait for the JavaScript bundle:
 
 1. `vite build` produces the client bundle in `dist/`.
 2. `vite build --ssr src/entry-server.tsx` produces a Node build of the same routes (`src/routes.tsx`).

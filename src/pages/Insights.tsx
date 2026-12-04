@@ -75,7 +75,7 @@ export default function Insights() {
         <CtaSection
           title={t('insights.cta.title')}
           subtitle={t('insights.cta.subtitle')}
-          primary={{ to: '/contact', label: t('insights.cta.button') }}
+          primary={{ to: '/#contact', label: t('insights.cta.button') }}
         />
       </main>
     </>

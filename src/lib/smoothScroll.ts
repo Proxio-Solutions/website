@@ -65,7 +65,12 @@ export function releasePageAfterLanguageSwitch() {
 /** Scrolls to a y position or element, through Lenis when it is running. */
 export function scrollToTarget(target: number | HTMLElement, { immediate = false } = {}) {
   if (lenis) {
-    lenis.scrollTo(target, { immediate, offset: typeof target === 'number' ? 0 : NAVBAR_OFFSET });
+    // `force`: a menu link closes the mobile menu, which unlocks scrolling in the same commit
+    lenis.scrollTo(target, {
+      immediate,
+      force: true,
+      offset: typeof target === 'number' ? 0 : NAVBAR_OFFSET,
+    });
     return;
   }
   const top =
